@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "FarmerMetadata": {
+      "title": "FarmerMetadata",
+      "description": "Non-biometric identity metadata and KYC enrollment status for a DRC farmer. Selfies remain strictly local on-device.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "identityStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "verified"],
+          "maxLength": 20
+        },
+        "hasSelfie": {
+          "type": "boolean"
+        },
+        "lastName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "postName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "firstName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["M", "F"],
+          "maxLength": 2
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^\\+243[0-9]{9}$",
+          "maxLength": 15
+        },
+        "province": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "idDocType": {
+          "type": "string",
+          "enum": ["voter_card", "passport", "driver_license", "attestation"],
+          "maxLength": 30
+        },
+        "idDocNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "faceVerifiedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "verificationScore": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "identityStatus",
+        "hasSelfie",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreditRequest": {
+      "title": "CreditRequest",
+      "description": "Agricultural microcredit request, Halisi risk evaluation, and harvest-aligned repayment plan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "crop": {
+          "type": "string",
+          "enum": ["maize", "cassava", "beans", "rice", "coffee", "banana", "other"],
+          "maxLength": 20
+        },
+        "areaHa": {
+          "type": "number"
+        },
+        "harvestMonth": {
+          "type": "number"
+        },
+        "experienceYears": {
+          "type": "number"
+        },
+        "monthlyIncomeUsd": {
+          "type": "number"
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "durationMonths": {
+          "type": "number"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["seeds", "tools", "fertilizer", "storage"],
+          "maxLength": 20
+        },
+        "riskScore": {
+          "type": "number"
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "maxLength": 10
+        },
+        "monthlyInstallmentUsd": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "repaying", "completed", "rejected"],
+          "maxLength": 20
+        },
+        "paidAmountUsd": {
+          "type": "number"
+        },
+        "reasons": {
+          "type": "array"
+        },
+        "advice": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "crop",
+        "areaHa",
+        "harvestMonth",
+        "experienceYears",
+        "monthlyIncomeUsd",
+        "amountUsd",
+        "durationMonths",
+        "purpose",
+        "riskScore",
+        "riskLevel",
+        "monthlyInstallmentUsd",
+        "status",
+        "paidAmountUsd",
+        "reasons",
+        "advice",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RepaymentTransaction": {
+      "title": "RepaymentTransaction",
+      "description": "Recorded repayment installment linked to an accepted farmer credit request.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creditId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "creditId",
+        "amountUsd",
+        "note",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/FarmerMetadata"
+      },
+      "description": "Owner-isolated farmer non-biometric profile and identity verification metadata."
+    },
+    "/creditRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/CreditRequest"
+      },
+      "description": "Owner-isolated agricultural microcredit requests and evaluation outcomes."
+    },
+    "/repayments/{repaymentId}": {
+      "schema": {
+        "$ref": "#/entities/RepaymentTransaction"
+      },
+      "description": "Owner-isolated repayment transactions referencing a valid parent CreditRequest."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Mkulima Pay",
+  "description": "Plateforme d'identité numérique et de microcrédit agricole pour les agriculteurs de la RDC.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

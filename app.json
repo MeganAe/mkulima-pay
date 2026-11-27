@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "Mkulima Pay",
+    "slug": "mkulima-pay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mkulimapay",
+    "userInterfaceStyle": "automatic",
+    "icon": "./src/assets/images/mkulima_app_icon_1795800277733.jpg",
+    "splash": {
+      "image": "./src/assets/images/mkulima_app_icon_1795800277733.jpg",
+      "resizeMode": "contain",
+      "backgroundColor": "#06130D"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "cd.mkulimapay.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Mkulima Pay utilise la caméra frontale pour enregistrer votre selfie et vérifier votre identité.",
+        "NSMicrophoneUsageDescription": "Mkulima Pay utilise le microphone pour la saisie vocale de vos réponses crédit.",
+        "NSPhotoLibraryUsageDescription": "Mkulima Pay accède à vos photos uniquement si vous importez votre selfie d'identité.",
+        "NSFaceIDUsageDescription": "Mkulima Pay utilise Face ID ou Touch ID pour sécuriser l'accès à votre tableau de bord et à vos dossiers de crédit.",
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": [
+              "mkulimapay",
+              "com.googleusercontent.apps.281351823350-sbj7dld2ajssgcrhsls8k56otk26ncf5"
+            ]
+          }
+        ]
+      }
+    },
+    "android": {
+      "package": "cd.mkulimapay.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/images/mkulima_app_icon_1795800277733.jpg",
+        "backgroundColor": "#06130D"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./src/assets/images/mkulima_app_icon_1795800277733.jpg"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Mkulima Pay utilise la caméra frontale pour vérifier votre identité par selfie."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Mkulima Pay accède à vos photos uniquement pour importer votre selfie d'identité."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Mkulima Pay utilise Face ID pour sécuriser l'accès à votre tableau de bord."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
